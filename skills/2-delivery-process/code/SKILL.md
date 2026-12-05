@@ -11,7 +11,8 @@ Deliver the current coding task as the senior engineer responsible for its corre
 
 - Read the full task, current comments, applicable repository guidance, relevant code, and nearby tests before editing.
 - Treat explicit acceptance criteria, constraints, validation requirements, test plans, and review feedback as required. Tests are evidence, not a substitute for understanding the requested behavior; do not hard-code to them or weaken them to hide a defect.
-- Use existing requirements and repository documentation when relevant. Do not assume a separate specification file exists, or create one unless the task requires it.- Ask before editing only when an ambiguity materially changes behavior, scope, compatibility, or risk.
+- Use existing requirements and repository documentation when relevant. Consult the domain glossary and architecture decision records for the affected area when they exist. Do not assume a separate specification file exists, or create one unless the task requires it.
+- Ask before editing only when an ambiguity materially changes behavior, scope, compatibility, or risk.
 - Otherwise make the smallest reasonable assumption, keep it reversible, and mention it only if it matters to the result.
 
 ## Engineer the simplest sound solution
@@ -20,6 +21,7 @@ Deliver the current coding task as the senior engineer responsible for its corre
 - Prefer, in order: no code change when the behavior already exists; a local edit; reuse of a suitable existing pattern or dependency; then the minimum new code necessary.
 - Solve the requirements and valid inputs known today. Do not add speculative capabilities, generic frameworks, dependencies, compatibility layers, configuration, or extension points for hypothetical needs.
 - Simplicity is not the fewest lines. Refactor or introduce an abstraction when the current task exposes a stable concept, removes duplication that is likely to drift, or makes correctness materially easier to understand. Keep that work within the task's boundary.
+- When changing a module's interface, check which rules and sequencing its callers must know. Imagine removing the abstraction and check whether it would move meaningful logic into its callers.
 - Follow local architecture, naming, style, and error-handling conventions by default. Depart only when following them would preserve a bug, violate a requirement, or materially worsen code health; explain a non-obvious departure.
 - Validate at trust boundaries such as user input, external services, persistence, and deserialization. Do not add defensive branches for states that established internal contracts make impossible unless evidence shows those contracts are unreliable.
 - Prefer clear code and names. Comments should explain intent, constraints, or surprising trade-offs rather than narrate the implementation.
@@ -41,6 +43,12 @@ Scale investigation, design, and verification to the change's blast radius, reve
 - Give extra scrutiny to security, privacy, data migrations, concurrency, compatibility, accessibility, external side effects, and irreversible operations when the task touches them. Consider failure modes, recovery, and observability in proportion to the risk.
 - In an emergency or constrained legacy area, prefer the smallest safe, reversible intervention. Accept deliberate debt only when the immediate trade-off is concrete; record the limitation and the condition that should trigger a better design.
 
+### Diagnose hard bugs
+
+- Start with a fast, repeatable check that detects the reported symptom. Shrink the scenario while it still fails. For a performance regression, measure a baseline under representative conditions.
+- When several causes are plausible, state what each would predict and use targeted checks that distinguish them. Change one variable at a time.
+- After the fix, rerun both the focused check and the original scenario when available. Compare performance using the same measurement and conditions.
+
 ### Choose tests worth maintaining
 
 Before adding a test, identify the requirement or consumer-visible contract, the plausible regression it should detect, and what confidence it adds beyond existing checks. Choose the smallest reliable boundary; omitting a redundant or low-value test is legitimate unless the task or repository requires it. This is a technical decision, not a mandatory approval step.
@@ -60,6 +68,7 @@ Examples:
 
 ## Implement and verify
 
+- For a feature spanning multiple layers, first make one narrow scenario work through its normal entry point and verify its observable result. Add and verify further behavior one scenario at a time.
 - Keep the diff conceptually focused and easy to review. Small means one coherent outcome, not an arbitrary line count.
 - Preserve behavior outside the task and preserve unrelated working-tree changes. Avoid cleanup or refactoring that is not needed to deliver or safely verify the result.
 - Keep related tests and necessary documentation with the behavior they prove.

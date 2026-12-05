@@ -1,45 +1,40 @@
 ---
 name: prep-req
-description: Turn rough product ideas, business requests, and task discussions into concise, reviewable requirements covering the problem, desired outcome, expected behavior, scope, and acceptance criteria. Use before technical planning or when refining business-facing feature requirements. Not for architecture or implementation plans.
+description: Draft or refine reviewable product requirements from business requests or discovery notes before technical planning.
 ---
 
 # Prepare requirements
 
-Turn the available context into a business/product requirement that stakeholders can validate and engineers can use for technical planning.
-
-Describe **why and what**, not **how to implement it**. Write only as much as needed to remove meaningful ambiguity.
+Produce requirements stakeholders can validate and engineers can use for technical planning. Make the document understandable to someone who did not follow the discussion. Leave architecture, API contracts, data schemas, and task breakdowns to technical planning.
 
 ## Understand the request
 
-- Read the request, relevant discussion, existing product documentation, business rules, and provided designs. Inspect the repository only when necessary to verify current behavior or material constraints.
-- Identify who is affected, what problem exists today, what should change, and why it matters. Do not invent evidence, benefits, or metrics.
-- Preserve agreed decisions and the project's domain terminology. Distinguish confirmed facts, explicit requirements, proposals, assumptions, and open decisions; never silently turn one into another.
-- Explain relevant current behavior from the user's or business process's perspective. Consider other affected roles and downstream outcomes when material.
+- Read the request and relevant discussion, discovery notes, product documentation, business rules, and designs. Inspect code when it helps verify current behavior or a material constraint.
+- Identify who is affected, what problem exists today, what should change, and why it matters. Look for the need behind a proposed feature while preserving agreed product choices.
+- Distinguish verified facts, agreed requirements, proposals, and assumptions. Include claims about benefits or metrics only when supported by evidence.
 
 ## Shape the requirement
 
-- Look past a suggested feature or UI element to understand the underlying need, without disregarding an explicitly agreed product decision.
-- Clarify expected behavior, important scenarios, business rules, permissions, exceptions, and boundaries. Include only details that materially affect the outcome.
-- State non-goals where they prevent scope creep. Do not expand the request with speculative enhancements or future-proofing.
-- Keep business constraints, including relevant compliance, timing, or user-experience requirements. Leave architecture, API contracts, data schemas, module design, test organization, and task breakdowns to technical planning.
-- Draft from the available evidence first. Ask only focused questions whose answers would materially change the requirement. Do not decide unresolved product questions on the user's behalf; record them with their impact.
+- Describe the expected behavior from the perspective of affected users or business processes. Call out exclusions and existing behavior to preserve when they clarify scope. Include material constraints such as timing, compliance, user experience, or known limits that affect feasibility.
+- When behavior depends on several roles, lifecycle states, or downstream consumers, use a concrete scenario, decision table, or user flow to expose conflicts and clarify precedence, permissions, exceptions, and state transitions.
 
-## Write the requirement
+## Clarify material decisions
 
-Adapt the structure to the size of the change. A useful default is:
+Draft what the evidence supports. Ask focused questions when an answer would materially change the outcome, behavior, or scope. For a meaningful choice, label the question `Q1`, `Q2`, and so on, and offer viable options labeled `D1`, `D2`, and so on, with unique option codes across the current set of questions. Recommend an option when justified and explain its consequence. Mark affected requirements as pending until the user decides.
 
-1. **Problem and outcome** — affected users, current problem, desired result, and reason for the change.
-2. **Expected behavior** — main scenarios, business rules, intended experience, and design references when available.
-3. **Scope and constraints** — what is included, what is excluded when relevant, and material restrictions or dependencies.
-4. **Acceptance criteria** — outcomes that can be checked from a user or business perspective, without prescribing technical implementation.
-5. **Open decisions** — only material questions still requiring a product or business decision, and what each decision changes.
+If several unresolved decisions depend on one another and need a dedicated discovery conversation, use the `interview` skill when available. Use the resulting notes to continue drafting. If the skill is unavailable, ask the highest-impact prerequisite question first.
 
-Merge or omit sections that add no value. Use a small example, decision table, or user flow only when it clarifies complicated behavior. User stories and success metrics are optional; do not manufacture them to fill a template.
+## Write and deliver the requirement
 
-Write in Polish by default unless another language is requested. Use plain, concrete language and preserve exact domain terms and identifiers. Do not repeat the same rule across sections.
+Adapt this outline to the business complexity of the change.
 
-## Deliver and check
+1. **Problem and outcome** — who is affected, what happens today, and why the desired change matters.
+2. **Requirements** — expected behavior and business rules as checkable outcomes, with links to relevant designs when available.
+3. **Scope and constraints** — boundaries, exclusions, and material restrictions or dependencies.
+4. **Open decisions** — unresolved product decisions and what each one affects.
 
-- When asked for analysis only, provide the analysis without editing files. When asked to create or revise a document, use the requested location or existing repository convention; update the existing document rather than creating a competing version.
-- The result should let someone unfamiliar with the conversation answer: **Why is this needed? Who is affected? What exactly must happen? What is outside scope? How will we recognize an acceptable result? What remains undecided?**
-- Stop at the product boundary. The `implementation-plan` skill handles the technical approach, responsibilities, flows, and architectural consequences.
+Merge or omit sections that add no information. For simple changes, a single set of checkable requirements is enough. Add separate acceptance criteria when they make the expected outcome easier to verify. Include user stories or success metrics only when they help the reader assess the requirement.
+
+Write in Polish by default unless requested otherwise. Use plain language and preserve exact domain terms and identifiers.
+
+Deliver when stakeholders can assess the agreed behavior and scope from the document alone. If a material decision is still open, deliver the reviewable parts as a draft and identify what depends on that decision. If the open decision prevents a coherent draft, ask the prerequisite question first.
